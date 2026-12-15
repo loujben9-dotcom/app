@@ -7,3 +7,9 @@ COPY --chown=www-data:www-data parts/ ${SAVERTRAIL_THEME_DIR}/parts/
 COPY --chown=www-data:www-data patterns/ ${SAVERTRAIL_THEME_DIR}/patterns/
 COPY --chown=www-data:www-data templates/ ${SAVERTRAIL_THEME_DIR}/templates/
 COPY --chown=www-data:www-data assets/ ${SAVERTRAIL_THEME_DIR}/assets/
+COPY docker/railway-entrypoint.sh /usr/local/bin/savertrail-entrypoint.sh
+
+RUN chmod 0755 /usr/local/bin/savertrail-entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/savertrail-entrypoint.sh"]
+CMD ["apache2-foreground"]
