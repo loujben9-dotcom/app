@@ -1,0 +1,9 @@
+FROM wordpress:php8.3-apache
+
+ENV SAVERTRAIL_THEME_DIR=/usr/src/wordpress/wp-content/themes/savertrail-theme-5Zncqo0KINPshMQg
+
+COPY --chown=www-data:www-data style.css functions.php theme.json ${SAVERTRAIL_THEME_DIR}/
+COPY --chown=www-data:www-data parts/ ${SAVERTRAIL_THEME_DIR}/parts/
+COPY --chown=www-data:www-data patterns/ ${SAVERTRAIL_THEME_DIR}/patterns/
+COPY --chown=www-data:www-data templates/ ${SAVERTRAIL_THEME_DIR}/templates/
+COPY --chown=www-data:www-data assets/ ${SAVERTRAIL_THEME_DIR}/assets/

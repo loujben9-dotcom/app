@@ -1,0 +1,17 @@
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+!.env.example
+wp-config.php
+*.sql
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+*.log
+*.md
+analytics-kpis/
+blog-audit/
+monetization/
