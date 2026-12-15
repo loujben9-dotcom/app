@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 144" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">SaverTrail — Travel More, Spend Less.</title>
+  <desc id="logo-description">A navy mountain emblem with a gold sun and winding trail, beside the SaverTrail wordmark and slogan.</desc>
+
+  <g aria-hidden="true">
+    <circle cx="72" cy="72" r="62" fill="#0B2D5B"/>
+    <circle cx="95" cy="38" r="10" fill="#FFB824"/>
+    <path d="M25 105 53 69l17 20 25-35 42 51Z" fill="#F1F5F9"/>
+    <path d="M28 105c16-2 17-17 32-19s13-13 25-16 13-15 18-25" fill="none" stroke="#FFB824" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <circle cx="28" cy="105" r="4" fill="#4DA8DA"/>
+    <circle cx="103" cy="45" r="4" fill="#FFB824"/>
+  </g>
+
+  <g font-family="Hanken Grotesk, Arial, sans-serif">
+    <text x="154" y="77" fill="#0B2D5B" font-size="52" font-weight="700" letter-spacing="-2.5">Saver</text>
+    <text x="286" y="77" fill="#FFB824" font-size="52" font-weight="700" letter-spacing="-2.5">Trail</text>
+    <text x="157" y="108" fill="#52657D" font-size="14" font-weight="600" letter-spacing="2.1">TRAVEL MORE, SPEND LESS.</text>
+  </g>
+</svg>

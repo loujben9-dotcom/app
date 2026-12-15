@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "820px",
+      "wideSize": "1160px"
+    },
+    "color": {
+      "palette": [
+        { "slug": "navy", "name": "Navy", "color": "#0B2D5B" },
+        { "slug": "gold", "name": "Gold", "color": "#FFB824" },
+        { "slug": "sky-blue", "name": "Sky Blue", "color": "#4DA8DA" },
+        { "slug": "light-gray", "name": "Light Gray", "color": "#F1F5F9" }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Hanken Grotesk\", system-ui, sans-serif",
+          "name": "Hanken Grotesk",
+          "slug": "hanken"
+        },
+        {
+          "fontFamily": "Newsreader, Georgia, serif",
+          "name": "Newsreader",
+          "slug": "newsreader"
+        }
+      ],
+      "fontSizes": [
+        { "slug": "small", "name": "Small", "size": "0.92rem" },
+        { "slug": "medium", "name": "Medium", "size": "1.0625rem" },
+        { "slug": "large", "name": "Large", "size": "1.25rem" },
+        { "slug": "x-large", "name": "Extra Large", "size": "clamp(2rem, 3.8vw, 2.9rem)" },
+        { "slug": "xx-large", "name": "Display", "size": "clamp(2.7rem, 6.2vw, 4.6rem)" }
+      ]
+    },
+    "spacing": {
+      "units": ["px", "rem", "em", "%", "vw", "vh"],
+      "blockGap": true
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|light-gray",
+      "text": "var:preset|color|navy"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|hanken",
+      "fontSize": "1.0625rem",
+      "lineHeight": "1.65"
+    },
+    "elements": {
+      "heading": {
+        "typography": { "fontFamily": "var:preset|font-family|newsreader", "fontWeight": "500" }
+      },
+      "link": {
+        "color": { "text": "var:preset|color|sky-blue" },
+        "typography": { "textDecoration": "underline", "textDecorationOffset": "0.22em" }
+      },
+      "button": {
+        "border": { "radius": "3px" },
+        "color": { "background": "var:preset|color|gold", "text": "var:preset|color|navy" },
+        "typography": { "fontWeight": "700" }
+      }
+    }
+  },
+  "templateParts": [
+    { "name": "header", "title": "Header", "area": "header" },
+    { "name": "footer", "title": "Footer", "area": "footer" }
+  ]
+}
