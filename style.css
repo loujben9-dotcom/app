@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.6
+Version: 1.0.7
 Text Domain: savertrail
 */
 
@@ -91,35 +91,34 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: .75rem;
 }
 .sm-header-brand {
   display: flex;
-  min-width: 0;
+  flex: 0 0 auto;
   align-items: center;
-  gap: .75rem;
-}
-.sm-header-brand .wp-block-site-logo { flex: 0 0 auto; line-height: 0; }
-.sm-header-brand .custom-logo {
-  display: block;
-  width: 48px;
-  height: auto;
-  max-height: 48px;
-  object-fit: contain;
 }
 .sm-brand {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  color: var(--sm-ink);
-  font: 500 1.45rem Newsreader, Georgia, serif;
-  text-decoration: none;
-  white-space: nowrap;
+  width: 240px;
+  height: 62px;
+  flex: 0 0 240px;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
 }
-.sm-header .wp-block-navigation { margin-left: auto; }
-.sm-header .wp-block-navigation-item__content { color: var(--sm-ink); text-decoration: none; font-size: .95rem; }
+.sm-brand a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: transparent;
+  background: url("assets/images/savertrail-logo-concept.svg") center / contain no-repeat;
+  text-decoration: none;
+}
+.sm-header .wp-block-navigation { flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
+.sm-header .wp-block-navigation-item__content { color: var(--sm-ink); text-decoration: none; font-size: .88rem; white-space: nowrap; }
 .sm-header .wp-block-navigation-item__content:hover { text-decoration: underline; }
-.sm-header .wp-block-navigation__container { gap: 1.25rem; }
+.sm-header .wp-block-navigation__container { flex-wrap: nowrap; gap: .55rem; }
 
 .sm-hero { border-top: 0; padding-top: clamp(3rem, 7vw, 6rem); }
 .sm-hero-grid {
@@ -382,10 +381,12 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
 .sm-search, .sm-not-found { min-height: 55vh; padding: clamp(4rem,8vw,7rem) 0; }
 .wp-block-query-pagination { display: flex; gap: .75rem; margin-top: 2.5rem; }
 
-@media (max-width: 860px) {
+@media (max-width: 980px) {
   .sm-header-inner { min-height: auto; padding-block: .75rem; flex-wrap: wrap; }
-  .sm-header .wp-block-navigation { order: 3; width: 100%; }
-  .sm-header .wp-block-navigation__container { justify-content: space-between; width: 100%; }
+  .sm-header .wp-block-navigation { order: 3; flex-basis: 100%; width: 100%; margin-left: 0; }
+  .sm-header .wp-block-navigation__container { justify-content: center; flex-wrap: wrap; width: 100%; gap: .35rem 1rem; }
+}
+@media (max-width: 860px) {
   .sm-hero-grid, .sm-services, .sm-cities, .sm-check-grid, .sm-book { grid-template-columns: 1fr; }
   .sm-pack-grid, .sm-steps { grid-template-columns: 1fr; }
   .sm-pack { border-right: 0; border-bottom: 1px solid var(--sm-line); }
@@ -422,16 +423,6 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .wp-block-button__link, .sm-button { transition: none; }
-}
-
-.sm-brand::before {
-  content: "";
-  width: .68rem;
-  height: .68rem;
-  flex: 0 0 .68rem;
-  border: 2px solid var(--sm-saffron);
-  border-radius: 50%;
-  box-shadow: .2rem .2rem 0 -1px var(--sm-cobalt);
 }
 
 .sm-home-hero {
