@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.10
+Version: 1.0.11
 Text Domain: savertrail
 */
 
@@ -304,13 +304,14 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
 .sm-footer a { color: #fff; text-decoration: none; }
 .sm-footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .75fr) minmax(0, 1.1fr) minmax(0, 1fr);
   gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: start;
 }
 .sm-footer-grid > * { min-width: 0; margin-block: 0; }
-.sm-footer-grid > .wp-block-paragraph { color: #d1dce8; }
-.sm-footer-grid > .wp-block-paragraph:first-child strong {
+.sm-footer-branding > .wp-block-paragraph { color: #d1dce8; }
+.sm-footer-branding > .wp-block-paragraph:first-child { margin-bottom: .8rem; }
+.sm-footer-branding > .wp-block-paragraph:first-child strong {
   color: #fff;
   font: 600 1.55rem/1.1 Newsreader, Georgia, serif;
 }
