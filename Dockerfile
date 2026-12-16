@@ -1,7 +1,8 @@
 FROM wordpress:php8.3-apache
 
-RUN find /etc/apache2/mods-enabled -maxdepth 1 -type l -name 'mpm_*.load' \
-        ! -name 'mpm_prefork.load' -delete \
+RUN find /etc/apache2/mods-enabled -maxdepth 1 \
+        \( -name 'mpm_*.load' -o -name 'mpm_*.conf' \) \
+        ! -name 'mpm_prefork.load' ! -name 'mpm_prefork.conf' -delete \
     && a2enmod mpm_prefork \
     && apache2ctl -M
 
