@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.11
+Version: 1.0.12
 Text Domain: savertrail
 */
 
@@ -459,7 +459,24 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   padding-block: clamp(4rem, 9vw, 7.5rem);
 }
 .sm-home-hero-copy { max-width: 40rem; }
-.sm-home-hero .sm-eyebrow { color: var(--sm-saffron); }
+.sm-home-hero .sm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: 1.1rem;
+  padding: .4rem .8rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  color: var(--sm-saffron);
+}
+.sm-home-hero .sm-eyebrow::before {
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
 .sm-eyebrow {
   margin-bottom: .85rem;
   color: var(--sm-cobalt);
