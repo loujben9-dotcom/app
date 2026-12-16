@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.8
+Version: 1.0.9
 Text Domain: savertrail
 */
 
@@ -675,7 +675,8 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   gap: .75rem;
   margin-bottom: 1rem;
 }
-.sm-guide-card .wp-block-site-logo.sm-guide-card-avatar {
+.sm-guide-card-avatar {
+  display: block;
   flex: 0 0 3rem;
   width: 3rem;
   height: 3rem;
@@ -683,24 +684,10 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   padding: 2px;
   border: 1px solid #e3eaf1;
   border-radius: 50%;
-  background: #fff;
-}
-.sm-guide-card .wp-block-site-logo.sm-guide-card-avatar .custom-logo-link {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 50%;
-}
-.sm-guide-card .wp-block-site-logo.sm-guide-card-avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+  background: #fff url("assets/images/savertrail-brand-mark.png") center / 84% no-repeat;
   transition: transform .25s ease;
 }
-.sm-guide-card:hover .wp-block-site-logo.sm-guide-card-avatar img {
+.sm-guide-card:hover .sm-guide-card-avatar {
   transform: scale(1.025);
 }
 .sm-guide-card-branding {
@@ -874,6 +861,6 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
 @media (prefers-reduced-motion: reduce) {
   .sm-destination-card,
   .sm-guide-card,
-  .sm-guide-card .wp-block-site-logo.sm-guide-card-avatar img,
+  .sm-guide-card-avatar,
   .sm-guide-card-footer .wp-block-read-more { transition: none; }
 }
