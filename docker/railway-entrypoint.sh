@@ -3,6 +3,11 @@ set -eu
 
 port="${PORT:-80}"
 
+find /etc/apache2/mods-enabled -maxdepth 1 -type l -name 'mpm_*.load' \
+  ! -name 'mpm_prefork.load' -delete
+a2enmod mpm_prefork
+apache2ctl -M
+
 case "$port" in
   ''|*[!0-9]*)
     printf '%s\n' 'PORT must be a numeric TCP port.' >&2
