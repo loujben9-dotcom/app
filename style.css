@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.9
+Version: 1.0.10
 Text Domain: savertrail
 */
 
@@ -684,7 +684,7 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   padding: 2px;
   border: 1px solid #e3eaf1;
   border-radius: 50%;
-  background: #fff url("assets/images/savertrail-brand-mark.png") center / 84% no-repeat;
+  background: #fff url("assets/images/savertrail-logo-concept.svg") left center / auto 100% no-repeat;
   transition: transform .25s ease;
 }
 .sm-guide-card:hover .sm-guide-card-avatar {
