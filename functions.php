@@ -7,6 +7,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!defined('SAVERTRAIL_CONTACT_EMAIL')) {
+    define('SAVERTRAIL_CONTACT_EMAIL', 'savetrailer@gmail.com');
+}
+
 function savertrail_setup() {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
@@ -88,6 +92,112 @@ function savertrail_article_author() {
     );
 }
 add_shortcode('savertrail_article_author', 'savertrail_article_author');
+
+function savertrail_contact_form_markup() {
+    $status = isset($_GET['contact_status']) && is_string($_GET['contact_status'])
+        ? sanitize_key(wp_unslash($_GET['contact_status']))
+        : '';
+    $output = '<section class="sm-contact-form-section" aria-labelledby="sm-contact-form-title">';
+    $output .= '<h2 id="sm-contact-form-title">Send us a message</h2>';
+    $output .= '<p>Share a question or suggestion and we will reply by email. We use your details only to respond; please do not include sensitive information.</p>';
+
+    if ('sent' === $status) {
+        $output .= '<p class="sm-contact-form-notice sm-contact-form-notice--success" role="status">Thanks for reaching out. Your message has been submitted.</p>';
+    } elseif ('failed' === $status) {
+        $output .= '<p class="sm-contact-form-notice sm-contact-form-notice--error" role="alert">We could not send your message. Please email us directly at <a href="' . esc_url('mailto:' . SAVERTRAIL_CONTACT_EMAIL) . '">' . esc_html(SAVERTRAIL_CONTACT_EMAIL) . '</a>.</p>';
+    } elseif ('invalid' === $status) {
+        $output .= '<p class="sm-contact-form-notice sm-contact-form-notice--error" role="alert">Please check your details and try again.</p>';
+    }
+
+    $output .= '<form class="sm-contact-form" action="' . esc_url(admin_url('admin-post.php')) . '" method="post">';
+    $output .= '<input type="hidden" name="action" value="savertrail_contact">';
+    $output .= wp_nonce_field('savertrail_contact_form', 'savertrail_contact_nonce', false, false);
+    $output .= '<div class="sm-contact-form__honeypot" aria-hidden="true"><label for="savertrail-contact-website">Leave this field empty</label><input id="savertrail-contact-website" type="text" name="savertrail_contact_website" tabindex="-1" autocomplete="off"></div>';
+    $output .= '<label for="savertrail-contact-name">Your name</label>';
+    $output .= '<input id="savertrail-contact-name" type="text" name="savertrail_contact_name" autocomplete="name" maxlength="120" required>';
+    $output .= '<label for="savertrail-contact-email">Email address</label>';
+    $output .= '<input id="savertrail-contact-email" type="email" name="savertrail_contact_sender" autocomplete="email" maxlength="254" required>';
+    $output .= '<label for="savertrail-contact-message">Message</label>';
+    $output .= '<textarea id="savertrail-contact-message" name="savertrail_contact_message" rows="6" maxlength="5000" required></textarea>';
+    $output .= '<button class="sm-button" type="submit">Send message</button>';
+    $output .= '</form></section>';
+
+    return $output;
+}
+
+function savertrail_add_contact_form($content) {
+    if (is_admin() || !is_page('contact') || !is_main_query()) {
+        return $content;
+    }
+
+    $disabled_notice = 'The contact form is not accepting submissions while WordPress email delivery is being configured. We will enable it once messages can be routed to the SaverTrail inbox.';
+    $replacement_notice = 'Use the form below to send us a message. If email delivery is unavailable, the page will provide a direct contact option.';
+    $form = savertrail_contact_form_markup();
+    $pattern = '~<p\b[^>]*>\s*' . preg_quote($disabled_notice, '~') . '\s*</p>~';
+    $updated_content = preg_replace($pattern, '<p>' . $replacement_notice . '</p>' . $form, $content, 1, $replacements);
+
+    if (1 === $replacements && null !== $updated_content) {
+        return $updated_content;
+    }
+
+    return str_replace($disabled_notice, $replacement_notice, $content) . $form;
+}
+add_filter('the_content', 'savertrail_add_contact_form', 20);
+
+function savertrail_contact_redirect($status) {
+    $contact_page = get_page_by_path('contact');
+    $contact_url = $contact_page ? get_permalink($contact_page) : home_url('/contact/');
+
+    wp_safe_redirect(add_query_arg('contact_status', $status, $contact_url));
+    exit;
+}
+
+function savertrail_handle_contact_form() {
+    $request_method = isset($_SERVER['REQUEST_METHOD']) && is_string($_SERVER['REQUEST_METHOD'])
+        ? strtoupper(wp_unslash($_SERVER['REQUEST_METHOD']))
+        : '';
+
+    if ('POST' !== $request_method) {
+        wp_die('Invalid request method.', '', array('response' => 405));
+    }
+
+    $nonce = isset($_POST['savertrail_contact_nonce']) && is_string($_POST['savertrail_contact_nonce'])
+        ? wp_unslash($_POST['savertrail_contact_nonce'])
+        : '';
+
+    if (!wp_verify_nonce($nonce, 'savertrail_contact_form')) {
+        wp_die('Your form session expired. Please return to the contact page and try again.', '', array('response' => 403));
+    }
+
+    $name = isset($_POST['savertrail_contact_name']) && is_string($_POST['savertrail_contact_name'])
+        ? sanitize_text_field(wp_unslash($_POST['savertrail_contact_name']))
+        : '';
+    $sender = isset($_POST['savertrail_contact_sender']) && is_string($_POST['savertrail_contact_sender'])
+        ? sanitize_email(wp_unslash($_POST['savertrail_contact_sender']))
+        : '';
+    $message = isset($_POST['savertrail_contact_message']) && is_string($_POST['savertrail_contact_message'])
+        ? sanitize_textarea_field(wp_unslash($_POST['savertrail_contact_message']))
+        : '';
+    $honeypot = isset($_POST['savertrail_contact_website']) && is_string($_POST['savertrail_contact_website'])
+        ? sanitize_text_field(wp_unslash($_POST['savertrail_contact_website']))
+        : '';
+
+    if ('' !== $honeypot || '' === $name || strlen($name) > 480 || !is_email($sender) || '' === $message || strlen($message) > 20000) {
+        savertrail_contact_redirect('invalid');
+    }
+
+    $body = "Name: {$name}\nEmail: {$sender}\n\n{$message}";
+    $sent = wp_mail(
+        SAVERTRAIL_CONTACT_EMAIL,
+        'New message from the SaverTrail contact form',
+        $body,
+        array('Reply-To: ' . $sender)
+    );
+
+    savertrail_contact_redirect($sent ? 'sent' : 'failed');
+}
+add_action('admin_post_nopriv_savertrail_contact', 'savertrail_handle_contact_form');
+add_action('admin_post_savertrail_contact', 'savertrail_handle_contact_form');
 
 function savertrail_hide_unpublished_post_date($block_content, $block) {
     if (empty($block['blockName']) || $block['blockName'] !== 'core/post-date') {

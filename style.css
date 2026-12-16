@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.13
+Version: 1.0.14
 Text Domain: savertrail
 */
 
@@ -205,6 +205,67 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   font: inherit;
 }
 .sm-book-form .sm-button { justify-self: start; margin-top: 1.2rem; cursor: pointer; }
+
+.sm-contact-form-section {
+  max-width: 44rem;
+  margin-top: 2rem;
+}
+.sm-contact-form {
+  display: grid;
+  gap: .35rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--sm-line);
+  border-radius: 8px;
+  background: #fff;
+}
+.sm-contact-form label {
+  margin-top: .75rem;
+  font-weight: 600;
+}
+.sm-contact-form input,
+.sm-contact-form textarea {
+  width: 100%;
+  padding: .75rem .85rem;
+  border: 1px solid #8d9baa;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--sm-ink);
+  font: inherit;
+}
+.sm-contact-form textarea { min-height: 9rem; resize: vertical; }
+.sm-contact-form input:focus-visible,
+.sm-contact-form textarea:focus-visible {
+  outline: 3px solid rgba(77, 168, 218, .35);
+  outline-offset: 2px;
+  border-color: var(--sm-cobalt);
+}
+.sm-contact-form .sm-button {
+  justify-self: start;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+.sm-contact-form-notice {
+  margin-block: 1rem;
+  padding: .85rem 1rem;
+  border-left: 4px solid var(--sm-cobalt);
+  background: #e8f1f8;
+}
+.sm-contact-form-notice--success {
+  border-left-color: #18864b;
+  background: #effaf3;
+}
+.sm-contact-form-notice--error {
+  border-left-color: #b42318;
+  background: #fff1f0;
+}
+.sm-contact-form__honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
 
 .sm-guides { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem,4vw,3.5rem); }
 .sm-guides li { border-top: 1px solid var(--sm-line); padding: 1.25rem 0 1.4rem; }
