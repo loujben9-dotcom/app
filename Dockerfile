@@ -1,5 +1,9 @@
 FROM wordpress:php8.3-apache
 
+RUN if a2query -m mpm_event >/dev/null 2>&1; then a2dismod mpm_event; fi \
+    && if a2query -m mpm_worker >/dev/null 2>&1; then a2dismod mpm_worker; fi \
+    && a2enmod mpm_prefork
+
 ENV SAVERTRAIL_THEME_DIR=/usr/src/wordpress/wp-content/themes/savertrail-theme-5Zncqo0KINPshMQg
 
 COPY --chown=www-data:www-data style.css functions.php theme.json ${SAVERTRAIL_THEME_DIR}/
