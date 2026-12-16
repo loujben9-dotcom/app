@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.12
+Version: 1.0.13
 Text Domain: savertrail
 */
 
@@ -84,7 +84,6 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   z-index: 50;
   background: rgba(241,245,249,.96);
   border-bottom: 1px solid var(--sm-line);
-  backdrop-filter: blur(8px);
 }
 .sm-header-inner {
   min-height: 4.25rem;
@@ -119,6 +118,23 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
 .sm-header .wp-block-navigation-item__content { color: var(--sm-ink); text-decoration: none; font-size: .88rem; white-space: nowrap; }
 .sm-header .wp-block-navigation-item__content:hover { text-decoration: underline; }
 .sm-header .wp-block-navigation__container { flex-wrap: nowrap; gap: .55rem; }
+.sm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 4rem 1.25rem 1.25rem;
+}
+.sm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+  width: 100%;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: .15rem 0;
+}
+.sm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+  display: block;
+  width: 100%;
+  padding: .55rem 0;
+  text-align: left;
+}
 
 .sm-hero { border-top: 0; padding-top: clamp(3rem, 7vw, 6rem); }
 .sm-hero-grid {
