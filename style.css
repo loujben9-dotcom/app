@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.19
+Version: 1.0.20
 Text Domain: savertrail
 */
 
@@ -570,13 +570,16 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
 .sm-home-hero-inner {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(28rem, 35rem);
+  grid-template-columns: minmax(0, 52fr) minmax(22rem, 42fr);
   align-items: center;
-  gap: clamp(3rem, 6vw, 6.5rem);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
   min-height: min(680px, calc(100svh - 5.75rem));
   padding-block: clamp(4.5rem, 7vw, 7rem);
 }
-.sm-home-hero-copy { max-width: 42rem; }
+.sm-home-hero-inner.sm-shell {
+  width: min(1280px, calc(100% - 3rem));
+}
+.sm-home-hero-copy { max-width: 44rem; }
 .sm-home-hero-copy {
   position: relative;
 }
@@ -628,14 +631,19 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   text-transform: uppercase;
 }
 .sm-home-hero h1 {
-  max-width: 8.5ch;
+  max-width: none;
   margin: 0 0 1.1rem;
   color: #fff;
-  font-size: clamp(4.25rem, 6.5vw, 6.1rem);
+  font-size: clamp(4rem, 5.25vw, 5.5rem);
   line-height: .96;
   letter-spacing: -.035em;
 }
-.sm-home-hero h1 span { color: var(--sm-saffron); }
+.sm-home-hero h1 .sm-home-hero-line {
+  display: block;
+  color: #fff;
+  white-space: nowrap;
+}
+.sm-home-hero h1 .sm-home-hero-line span { color: var(--sm-saffron); }
 .sm-home-hero-lead {
   max-width: 34rem;
   margin-bottom: 1.75rem;
@@ -1033,6 +1041,7 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
     padding-block: 3.5rem;
   }
   .sm-home-hero h1 { max-width: 9ch; font-size: clamp(3.35rem, 15vw, 4.75rem); }
+  .sm-home-hero h1 .sm-home-hero-line { white-space: normal; }
   .sm-home-hero-lead { max-width: 32rem; }
   .sm-home-hero-card { min-height: min(29rem, 118vw); }
   .sm-home-hero-card-copy p { font-size: clamp(1.8rem, 8vw, 2.55rem); }
