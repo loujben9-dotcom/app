@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.22
+Version: 1.0.23
 Text Domain: savertrail
 */
 
@@ -846,6 +846,70 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
 .sm-home-category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sm-home-category-card { display: flex; flex-direction: column; }
 .sm-home-category-card .sm-card-link { margin-top: auto; }
+.sm-home-categories {
+  padding-block: clamp(4.25rem, 5.5vw, 5.25rem);
+  background: #fff;
+  border-top: 1px solid #edf1f5;
+  text-align: center;
+}
+.sm-home-categories > .sm-shell {
+  width: min(1120px, calc(100% - 3rem));
+}
+.sm-home-categories .sm-eyebrow {
+  margin-bottom: .7rem;
+  color: #4a8fd1;
+  font-size: .78rem;
+  letter-spacing: .14em;
+}
+.sm-home-categories h2 {
+  margin-bottom: .85rem;
+  color: #0B2D5B;
+  font-size: clamp(2.5rem, 3.5vw, 3.45rem);
+  line-height: 1;
+}
+.sm-home-categories .sm-section-intro {
+  max-width: 52rem;
+  margin: 0 auto;
+  color: #4f67a2;
+  font-size: 1.05rem;
+}
+.sm-home-category-grid {
+  gap: 1.1rem;
+  margin-top: 2.25rem;
+  text-align: left;
+}
+.sm-home-category-card {
+  min-height: 300px;
+  justify-content: flex-start;
+  padding: 2.05rem 2rem 1.75rem;
+  border: 1px solid #dde5ef;
+  border-left: 4px solid var(--sm-saffron);
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 .75rem 1.7rem rgba(11, 45, 91, .08);
+}
+.sm-home-category-card h3 {
+  min-height: 3.1rem;
+  margin-bottom: .55rem;
+  color: #102f64;
+  font-size: 1.38rem;
+  line-height: 1.08;
+}
+.sm-home-category-card > p:not(.sm-card-link) {
+  max-width: 14.5rem;
+  color: #4f67a2;
+  font-size: 1rem;
+  line-height: 1.72;
+}
+.sm-home-category-card .sm-card-link {
+  padding-top: .5rem;
+}
+.sm-home-category-card .sm-card-link a {
+  color: #102f64;
+  font-size: .95rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
 .sm-destination-card {
   display: flex;
   min-height: 100%;
