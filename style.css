@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.17
+Version: 1.0.18
 Text Domain: savertrail
 */
 
@@ -82,11 +82,11 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(241,245,249,.96);
-  border-bottom: 1px solid var(--sm-line);
+  background: #fff;
+  border-bottom: 1px solid #edf1f5;
 }
 .sm-header-inner {
-  min-height: 4.25rem;
+  min-height: 5.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -98,9 +98,9 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   align-items: center;
 }
 .sm-brand {
-  width: 240px;
-  height: 62px;
-  flex: 0 0 240px;
+  width: 220px;
+  height: 68px;
+  flex: 0 0 220px;
   margin: 0;
   overflow: hidden;
   font-size: 0;
@@ -118,6 +118,34 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
 .sm-header .wp-block-navigation-item__content { color: var(--sm-ink); text-decoration: none; font-size: .88rem; white-space: nowrap; }
 .sm-header .wp-block-navigation-item__content:hover { text-decoration: underline; }
 .sm-header .wp-block-navigation__container { flex-wrap: nowrap; gap: .55rem; }
+.sm-header .wp-block-navigation__container > .wp-block-navigation-item:nth-child(1) .wp-block-navigation-item__content {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--sm-ink);
+  font-weight: 700;
+  border-bottom: 3px solid var(--sm-saffron);
+  padding: .8rem .15rem .55rem;
+}
+.sm-header .wp-block-navigation__container > .wp-block-navigation-item:nth-child(1) .wp-block-navigation-item__content::before {
+  content: "⌂";
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.sm-header .wp-block-navigation__container > .wp-block-navigation-item:nth-child(5) .wp-block-navigation-item__content {
+  min-height: 3rem;
+  align-items: center;
+  margin-left: .35rem;
+  padding: .75rem 1.15rem;
+  border-radius: 999px;
+  background: var(--sm-saffron);
+  color: var(--sm-ink);
+  font-weight: 700;
+}
+.sm-header .wp-block-navigation__container > .wp-block-navigation-item:nth-child(5) .wp-block-navigation-item__content::before {
+  content: "✉";
+  margin-right: .55rem;
+}
 .sm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
   align-items: flex-start;
   justify-content: flex-start;
@@ -511,27 +539,64 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   isolation: isolate;
   overflow: hidden;
   color: #fff;
-  background: url("assets/images/savertrail-mountain-hero.jpg") center / cover no-repeat;
+  background:
+    radial-gradient(circle at 81% 35%, rgba(77, 168, 218, .16) 0 8%, transparent 8.2%),
+    radial-gradient(circle at 81% 35%, transparent 0 22%, rgba(125, 176, 219, .10) 22.2% 22.5%, transparent 22.7%),
+    linear-gradient(118deg, #0B2D5B 0%, #123F78 58%, #4DA8DA 100%);
 }
 .sm-home-hero::before {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(5, 25, 55, .82) 0%, rgba(5, 25, 55, .68) 48%, rgba(5, 25, 55, .40) 100%),
-    linear-gradient(0deg, rgba(5, 25, 55, .28), transparent 58%);
+  right: -10%;
+  bottom: -24%;
+  width: 76%;
+  height: 68%;
+  border: 1px solid rgba(156, 201, 232, .14);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+  content: "";
+  pointer-events: none;
+}
+.sm-home-hero::after {
+  position: absolute;
+  right: -15%;
+  bottom: -38%;
+  width: 82%;
+  height: 70%;
+  border: 1px solid rgba(156, 201, 232, .10);
+  border-radius: 50%;
   content: "";
   pointer-events: none;
 }
 .sm-home-hero-inner {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 46rem);
+  grid-template-columns: minmax(0, 1fr) minmax(28rem, 35rem);
   align-items: center;
-  min-height: min(760px, calc(100svh - 4.25rem));
-  padding-block: clamp(4rem, 9vw, 7.5rem);
+  gap: clamp(3rem, 6vw, 6.5rem);
+  min-height: min(680px, calc(100svh - 5.75rem));
+  padding-block: clamp(4.5rem, 7vw, 7rem);
 }
-.sm-home-hero-copy { max-width: 46rem; }
+.sm-home-hero-copy { max-width: 42rem; }
+.sm-home-hero-copy {
+  position: relative;
+}
+.sm-home-hero-copy::after {
+  position: absolute;
+  top: -5.5rem;
+  right: -10rem;
+  width: 13rem;
+  height: 7.5rem;
+  border-top: 2px dashed rgba(123, 179, 218, .72);
+  border-right: 2px solid rgba(123, 179, 218, .38);
+  border-radius: 0 100% 0 0;
+  color: rgba(123, 179, 218, .9);
+  content: "✈";
+  font-size: 2.6rem;
+  line-height: 1;
+  text-align: right;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
 .sm-home-hero .sm-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -543,12 +608,15 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   background: rgba(255, 255, 255, .06);
   color: var(--sm-saffron);
 }
-.sm-home-hero .sm-eyebrow::before {
+.sm-home-hero .sm-eyebrow > span {
   width: .45rem;
   height: .45rem;
+  flex: 0 0 auto;
   border-radius: 50%;
-  background: currentColor;
-  content: "";
+  background: var(--sm-saffron);
+}
+.sm-home-hero .sm-eyebrow::before {
+  content: none;
 }
 .sm-eyebrow {
   margin-bottom: .85rem;
@@ -560,21 +628,86 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   text-transform: uppercase;
 }
 .sm-home-hero h1 {
-  max-width: 10ch;
-  margin-bottom: 1.1rem;
+  max-width: 8.5ch;
+  margin: 0 0 1.1rem;
   color: #fff;
-  font-size: clamp(3.2rem, 7.2vw, 6.2rem);
-  letter-spacing: -.045em;
-  text-shadow: 0 3px 24px rgba(5, 29, 61, .28);
+  font-size: clamp(4.25rem, 6.5vw, 6.1rem);
+  line-height: .96;
+  letter-spacing: -.035em;
 }
+.sm-home-hero h1 span { color: var(--sm-saffron); }
 .sm-home-hero-lead {
-  max-width: 38rem;
-  margin-bottom: 1.7rem;
+  max-width: 34rem;
+  margin-bottom: 1.75rem;
   color: #e4edf7;
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
-  text-shadow: 0 2px 16px rgba(5, 29, 61, .4);
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.05rem, 1.55vw, 1.28rem);
 }
-.sm-home-hero .wp-block-button__link { padding: .95rem 1.45rem; }
+.sm-home-hero .wp-block-button__link {
+  display: inline-flex;
+  min-height: 3.9rem;
+  align-items: center;
+  gap: .8rem;
+  padding: .75rem .85rem .75rem 1.35rem;
+  border-radius: 999px;
+  background: var(--sm-saffron);
+  color: var(--sm-ink);
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 .75rem 1.75rem rgba(5, 29, 61, .16);
+}
+.sm-home-hero .sm-cta-plane { font-size: 1.15rem; transform: rotate(-18deg); }
+.sm-home-hero .sm-cta-arrow {
+  display: inline-grid;
+  width: 2.05rem;
+  height: 2.05rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sm-ink);
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.sm-home-hero-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: clamp(24rem, 31vw, 28rem);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(180deg, rgba(5, 25, 55, .12) 0%, rgba(5, 25, 55, .04) 35%, rgba(5, 25, 55, .44) 100%),
+    url("assets/images/savertrail-hero-banner.png") center 66% / cover no-repeat;
+  box-shadow: 0 1.5rem 4rem rgba(3, 20, 42, .24);
+}
+.sm-home-hero-card-copy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: clamp(1.6rem, 3vw, 2.35rem);
+  color: #fff;
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+}
+.sm-home-hero-card-copy p {
+  margin: 0;
+  font-size: clamp(2.05rem, 3vw, 3.1rem);
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(5, 25, 55, .38);
+}
+.sm-home-hero-card-copy p:nth-child(2) { color: var(--sm-saffron); }
+.sm-home-hero-card-copy span {
+  display: block;
+  margin-top: .9rem;
+  font-size: clamp(.95rem, 1.35vw, 1.18rem);
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(5, 25, 55, .42);
+}
 
 .sm-home-search-section { padding-top: clamp(3.5rem, 7vw, 5rem); }
 .sm-home-intro { background: #fff; }
@@ -877,11 +1010,10 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
 .sm-home-newsletter p:last-child { max-width: 54ch; margin-inline: auto; color: #e0eaf4; }
 
 @media (max-width: 900px) {
-  .sm-home-hero-inner { grid-template-columns: minmax(0, 40rem); }
-  .sm-home-hero::before {
-    background:
-      linear-gradient(90deg, rgba(5, 25, 55, .82) 0%, rgba(5, 25, 55, .68) 58%, rgba(5, 25, 55, .40) 100%),
-      linear-gradient(0deg, rgba(5, 25, 55, .30), transparent 60%);
+  .sm-home-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(22rem, 27rem); gap: 2.5rem; }
+  .sm-home-hero h1 { font-size: clamp(3.7rem, 8vw, 5.2rem); }
+  .sm-home-hero-card {
+    min-height: 25rem;
   }
   .sm-destination-grid,
   .sm-tip-grid,
@@ -890,16 +1022,20 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   .sm-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .sm-home-hero {
-    background-position: 58% center;
+  .sm-header-inner { min-height: 4.75rem; }
+  .sm-brand { width: 180px; height: 58px; flex-basis: 180px; }
+  .sm-header .wp-block-navigation__container { display: flex; }
+  .sm-home-hero-copy::after { display: none; }
+  .sm-home-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    min-height: auto;
+    padding-block: 3.5rem;
   }
-  .sm-home-hero::before {
-    background:
-      linear-gradient(90deg, rgba(5, 25, 55, .82) 0%, rgba(5, 25, 55, .68) 68%, rgba(5, 25, 55, .40) 100%),
-      linear-gradient(0deg, rgba(5, 25, 55, .32), transparent 65%);
-  }
-  .sm-home-hero-inner { grid-template-columns: 1fr; min-height: max(520px, calc(100svh - 4.25rem)); padding-block: 4.5rem 3.5rem; }
-  .sm-home-hero h1 { max-width: 9ch; font-size: clamp(3rem, 14vw, 4.5rem); }
+  .sm-home-hero h1 { max-width: 9ch; font-size: clamp(3.35rem, 15vw, 4.75rem); }
+  .sm-home-hero-lead { max-width: 32rem; }
+  .sm-home-hero-card { min-height: min(29rem, 118vw); }
+  .sm-home-hero-card-copy p { font-size: clamp(1.8rem, 8vw, 2.55rem); }
   .sm-home-guides-heading { align-items: flex-start; flex-direction: column; gap: .25rem; }
   .sm-destination-grid,
   .sm-tip-grid,
