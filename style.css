@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.14
+Version: 1.0.15
 Text Domain: savertrail
 */
 
@@ -579,56 +579,15 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
 .sm-home-hero .wp-block-button__link { padding: .95rem 1.45rem; }
 .sm-home-hero-art {
   position: relative;
-  display: flex;
+  display: block;
   min-height: clamp(19rem, 35vw, 29rem);
-  flex-direction: column;
-  justify-content: flex-end;
   overflow: hidden;
-  padding: clamp(1.75rem, 4vw, 3rem);
+  margin: 0;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, .24);
   border-radius: 1.5rem;
-  background:
-    radial-gradient(circle at 68% 28%, rgba(255, 184, 36, .96) 0 5%, transparent 5.4%),
-    radial-gradient(ellipse at 72% 34%, rgba(77, 168, 218, .8) 0 21%, transparent 21.5%),
-    linear-gradient(150deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .035) 52%),
-    linear-gradient(145deg, #174c7b, #0B2D5B 72%);
+  background: url("assets/images/savertrail-hero-banner.png") center / cover no-repeat;
   box-shadow: 0 1.5rem 4rem rgba(1, 21, 45, .26);
-}
-.sm-home-hero-art::before {
-  position: absolute;
-  top: 12%;
-  right: -13%;
-  width: 78%;
-  aspect-ratio: 1;
-  border: 1px solid rgba(255, 255, 255, .32);
-  border-radius: 50%;
-  box-shadow: 0 0 0 1.5rem rgba(255, 255, 255, .07), 0 0 0 3rem rgba(255, 255, 255, .045);
-  content: "";
-}
-.sm-home-hero-art::after {
-  position: absolute;
-  top: 10%;
-  left: 12%;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid rgba(255, 255, 255, .55);
-  border-radius: 50%;
-  content: "";
-}
-.sm-home-hero-art-label,
-.sm-home-hero-art h2 { position: relative; z-index: 1; }
-.sm-home-hero-art-label {
-  color: #dce9f5;
-  font-size: .82rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.sm-home-hero-art h2 {
-  max-width: 10ch;
-  margin: 0;
-  color: #fff;
-  font-size: clamp(2rem, 4vw, 3.2rem);
 }
 
 .sm-home-search-section { padding-top: clamp(3.5rem, 7vw, 5rem); }
