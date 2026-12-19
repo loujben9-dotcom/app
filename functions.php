@@ -57,6 +57,47 @@ function savertrail_enqueue_assets() {
 }
 add_action('wp_enqueue_scripts', 'savertrail_enqueue_assets');
 
+function savertrail_navigation_active_state() {
+    if (is_admin()) {
+        return;
+    }
+
+    echo <<<'HTML'
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var header = document.querySelector('.sm-header');
+  if (!header) return;
+
+  var currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  var links = header.querySelectorAll('.wp-block-navigation-item__content');
+
+  links.forEach(function (link) {
+    var item = link.closest('.wp-block-navigation-item');
+    if (!item) return;
+
+    var linkPath = '/';
+    try {
+      linkPath = new URL(link.href, window.location.origin).pathname.replace(/\/+$/, '') || '/';
+    } catch (error) {
+      return;
+    }
+
+    var isActive = currentPath === linkPath;
+    if (linkPath !== '/' && currentPath.indexOf(linkPath + '/') === 0) {
+      isActive = true;
+    }
+
+    if (isActive) {
+      item.classList.add('current-menu-item');
+      link.setAttribute('aria-current', 'page');
+    }
+  });
+});
+</script>
+HTML;
+}
+add_action('wp_footer', 'savertrail_navigation_active_state');
+
 function savertrail_reading_time() {
     $post = get_post();
     if (!$post) {
