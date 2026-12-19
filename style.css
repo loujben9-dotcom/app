@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.18
+Version: 1.0.19
 Text Domain: savertrail
 */
 
@@ -679,7 +679,7 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   border-radius: 1.25rem;
   background:
     linear-gradient(180deg, rgba(5, 25, 55, .12) 0%, rgba(5, 25, 55, .04) 35%, rgba(5, 25, 55, .44) 100%),
-    url("assets/images/savertrail-hero-banner.png") center 66% / cover no-repeat;
+    url("assets/images/savertrail-hiking-card.jpg") center / cover no-repeat;
   box-shadow: 0 1.5rem 4rem rgba(3, 20, 42, .24);
 }
 .sm-home-hero-card-copy {
