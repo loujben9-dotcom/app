@@ -841,6 +841,7 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   gap: 1.25rem;
   margin-top: 2rem;
 }
+.sm-tip-grid.sm-home-morocco-guide-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sm-destination-grid > .wp-block-column,
 .sm-tip-grid > .wp-block-column { margin: 0; }
 .sm-home-category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1167,6 +1168,7 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   .sm-destination-grid,
   .sm-tip-grid,
   .sm-home-guides .wp-block-post-template.is-layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm-tip-grid.sm-home-morocco-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sm-home-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sm-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1192,6 +1194,7 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   .sm-home-guides .wp-block-post-template.is-layout-grid,
   .sm-home-category-grid,
   .sm-footer-grid { grid-template-columns: 1fr; }
+  .sm-tip-grid.sm-home-morocco-guide-grid { grid-template-columns: 1fr; }
   .sm-home-search .wp-block-search__inside-wrapper { flex-wrap: wrap; }
   .sm-home-search .wp-block-search__input { flex-basis: 100%; }
   .sm-home-search .wp-block-search__button { width: 100%; }
