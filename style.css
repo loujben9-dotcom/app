@@ -6,7 +6,7 @@ Description: A warm, practical WordPress block theme.
 Requires at least: 6.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Version: 1.0.25
+Version: 1.0.26
 Text Domain: savertrail
 */
 
@@ -338,6 +338,182 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
 }
+
+.sm-nav-assistance .wp-block-navigation-item__content { color: var(--sm-cobalt); font-weight: 700; }
+.sm-home-assistance { padding: clamp(2.5rem, 5vw, 4rem) 0; border-top: 1px solid var(--sm-line); background: #fff; }
+.sm-home-assistance-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.sm-home-assistance-inner > div { max-width: 46rem; }
+.sm-home-assistance h2 { margin-bottom: .65rem; }
+.sm-home-assistance p:not(.sm-eyebrow) { margin: 0; color: var(--sm-muted); }
+.sm-home-assistance .sm-button { flex: 0 0 auto; }
+
+.sm-travel-assistance-hero {
+  overflow: hidden;
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(77, 168, 218, .2), transparent 28%),
+    var(--sm-ink);
+  color: #fff;
+}
+.sm-travel-assistance-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, .9fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+.sm-travel-assistance-hero .sm-eyebrow { color: var(--sm-saffron); }
+.sm-travel-assistance-hero h1 {
+  max-width: 15ch;
+  margin-bottom: .75rem;
+  color: #fff;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.4;
+}
+.sm-travel-assistance-hero h2 { max-width: 13ch; color: #fff; font-size: clamp(2.8rem, 5vw, 4.5rem); }
+.sm-travel-assistance-lead { max-width: 58ch; color: #e4edf7; font-size: clamp(1.05rem, 1.5vw, 1.22rem); }
+.sm-travel-assistance-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.6rem; }
+.sm-button-secondary {
+  border: 1px solid rgba(255,255,255,.55);
+  background: transparent;
+  color: #fff;
+}
+.sm-button-secondary:hover { background: rgba(255,255,255,.12); }
+.sm-travel-assistance-hero-image { position: relative; margin: 0; }
+.sm-travel-assistance-hero-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 1.1rem;
+  object-fit: cover;
+  box-shadow: 0 1.5rem 4rem rgba(0,0,0,.24);
+}
+.sm-travel-assistance-hero-image figcaption {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  padding: .8rem 1rem;
+  border-radius: .6rem;
+  background: rgba(5,25,55,.72);
+  color: #fff;
+  font-size: .95rem;
+}
+.sm-travel-assistance-intro { background: #fff; }
+.sm-travel-assistance-intro h2 { max-width: 18ch; }
+.sm-travel-assistance-intro-copy { max-width: 74ch; color: var(--sm-muted); font-size: 1.12rem; }
+.sm-travel-services { background: var(--sm-ground); }
+.sm-travel-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.sm-travel-service-card {
+  overflow: hidden;
+  border: 1px solid #dce5ee;
+  border-radius: .9rem;
+  background: #fff;
+  box-shadow: 0 .75rem 2rem rgba(11,45,91,.06);
+}
+.sm-travel-service-card figure { margin: 0; }
+.sm-travel-service-card figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.sm-travel-service-copy { position: relative; padding: 1.45rem 1.35rem 1.55rem; }
+.sm-travel-service-copy h3 { margin: .25rem 0 .55rem; color: var(--sm-ink); font-size: 1.35rem; }
+.sm-travel-service-copy p { margin: 0; color: var(--sm-muted); }
+.sm-travel-service-icon {
+  display: inline-grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  margin-top: -2.7rem;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--sm-saffron);
+  color: var(--sm-ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.sm-travel-journey { background: #fff; }
+.sm-travel-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.sm-travel-journey-grid article {
+  padding: 1.4rem;
+  border-top: 3px solid var(--sm-saffron);
+  background: var(--sm-ground);
+}
+.sm-travel-journey-grid article > span {
+  display: inline-block;
+  margin-bottom: .8rem;
+  color: var(--sm-cobalt);
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.sm-travel-journey-grid h3 { font-size: 1.35rem; }
+.sm-travel-journey-grid p { margin: 0; color: var(--sm-muted); }
+.sm-travel-journey-closing {
+  margin: 2rem 0 0;
+  color: var(--sm-ink);
+  font: 500 clamp(1.5rem, 3vw, 2.15rem)/1.2 Newsreader, Georgia, serif;
+  text-align: center;
+}
+.sm-travel-enquiry { background: var(--sm-ground); }
+.sm-travel-enquiry .sm-contact-form-section { max-width: 52rem; margin: 2rem 0 0; }
+.sm-travel-enquiry .sm-contact-form { box-shadow: 0 .75rem 2rem rgba(11,45,91,.06); }
+.sm-travel-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; }
+.sm-travel-form-grid > div { display: grid; gap: .35rem; }
+.sm-travel-form-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.1rem;
+  margin: 1rem 0 .5rem;
+  padding: 1rem;
+  border: 1px solid var(--sm-line);
+  border-radius: .5rem;
+}
+.sm-travel-form-options legend { padding: 0 .35rem; font-weight: 700; }
+.sm-travel-form-options legend span { color: var(--sm-muted); font-size: .9rem; font-weight: 400; }
+.sm-travel-form-options label,
+.sm-travel-consent { display: inline-flex; align-items: flex-start; gap: .5rem; margin: 0; font-weight: 400; }
+.sm-contact-form .sm-travel-form-options input,
+.sm-contact-form .sm-travel-consent input {
+  width: 1.1rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  margin: .25rem 0 0;
+  padding: 0;
+  accent-color: var(--sm-ink);
+}
+.sm-travel-consent { margin-top: 1.1rem; }
+.sm-travel-consent a { color: var(--sm-ink); }
+.sm-article-assistance-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 3rem 0 0;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-left: 4px solid var(--sm-saffron);
+  border-radius: .65rem;
+  background: var(--sm-ground);
+}
+.sm-article-assistance-cta h2 { margin-bottom: .45rem; font-size: 1.7rem; }
+.sm-article-assistance-cta p:not(.sm-eyebrow) { margin: 0; color: var(--sm-muted); }
+.sm-article-assistance-cta .sm-eyebrow { margin-bottom: .4rem; }
+.sm-article-assistance-cta .sm-button { flex: 0 0 auto; }
 
 .sm-guides { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem,4vw,3.5rem); }
 .sm-guides li { border-top: 1px solid var(--sm-line); padding: 1.25rem 0 1.4rem; }
@@ -1162,6 +1338,9 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
 @media (max-width: 900px) {
   .sm-home-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(22rem, 27rem); gap: 2.5rem; }
   .sm-home-hero h1 { font-size: clamp(3.7rem, 8vw, 5.2rem); }
+  .sm-travel-assistance-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(17rem, .85fr); gap: 2rem; }
+  .sm-travel-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm-travel-journey-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sm-home-hero-card {
     min-height: 25rem;
   }
@@ -1176,6 +1355,13 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   .sm-header-inner { min-height: 4.75rem; }
   .sm-brand { width: 180px; height: 58px; flex-basis: 180px; }
   .sm-header .wp-block-navigation__container { display: flex; }
+  .sm-home-assistance-inner,
+  .sm-article-assistance-cta { align-items: flex-start; flex-direction: column; }
+  .sm-travel-assistance-hero-inner { grid-template-columns: 1fr; }
+  .sm-travel-assistance-hero h2 { max-width: 15ch; font-size: clamp(2.55rem, 12vw, 3.5rem); }
+  .sm-travel-service-grid,
+  .sm-travel-journey-grid,
+  .sm-travel-form-grid { grid-template-columns: 1fr; }
   .sm-home-hero-copy::after { display: none; }
   .sm-home-hero-inner {
     grid-template-columns: 1fr;
