@@ -438,6 +438,17 @@ function savertrail_travel_assistance_seo_title($title) {
 }
 add_filter('rank_math/frontend/title', 'savertrail_travel_assistance_seo_title');
 
+function savertrail_travel_assistance_document_title_parts($parts) {
+    if (defined('RANK_MATH_VERSION') || !is_page('travel-assistance')) {
+        return $parts;
+    }
+
+    $parts['title'] = 'Morocco Travel Assistance | Airport Transfers & Travel Planning';
+
+    return $parts;
+}
+add_filter('document_title_parts', 'savertrail_travel_assistance_document_title_parts');
+
 function savertrail_travel_assistance_seo_description($description) {
     return is_page('travel-assistance')
         ? 'Planning a trip to Morocco? Discover travel assistance for airport reception, hotels, transportation, city tours and multi-city experiences.'
