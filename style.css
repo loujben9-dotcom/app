@@ -963,6 +963,7 @@ a { color: var(--sm-cobalt); text-underline-offset: .22em; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
+.sm-home-morocco-guide-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sm-guide-card {
   position: relative;
   display: flex;
