@@ -180,8 +180,8 @@
       <div class="wp-block-columns sm-destination-grid">
         <!-- wp:column -->
         <div class="wp-block-column">
-          <!-- wp:group {"className":"sm-destination-card sm-destination-marrakech sm-destination-new-york","layout":{"type":"constrained"}} -->
-          <div class="wp-block-group sm-destination-card sm-destination-marrakech sm-destination-new-york">
+          <!-- wp:group {"className":"sm-destination-card sm-destination-marrakech sm-destination-new-york","layout":{"type":"constrained"},"anchor":"destination-marrakech"} -->
+          <div id="destination-marrakech" class="wp-block-group sm-destination-card sm-destination-marrakech sm-destination-new-york">
             <!-- wp:paragraph {"className":"sm-card-kicker"} -->
             <p class="sm-card-kicker">Historic city</p>
             <!-- /wp:paragraph -->
@@ -200,8 +200,8 @@
         <!-- /wp:column -->
         <!-- wp:column -->
         <div class="wp-block-column">
-          <!-- wp:group {"className":"sm-destination-card sm-destination-chefchaouen sm-destination-california","layout":{"type":"constrained"}} -->
-          <div class="wp-block-group sm-destination-card sm-destination-chefchaouen sm-destination-california">
+          <!-- wp:group {"className":"sm-destination-card sm-destination-chefchaouen sm-destination-california","layout":{"type":"constrained"},"anchor":"destination-chefchaouen"} -->
+          <div id="destination-chefchaouen" class="wp-block-group sm-destination-card sm-destination-chefchaouen sm-destination-california">
             <!-- wp:paragraph {"className":"sm-card-kicker"} -->
             <p class="sm-card-kicker">The Blue City</p>
             <!-- /wp:paragraph -->
@@ -220,8 +220,8 @@
         <!-- /wp:column -->
         <!-- wp:column -->
         <div class="wp-block-column">
-          <!-- wp:group {"className":"sm-destination-card sm-destination-atlas sm-destination-parks","layout":{"type":"constrained"}} -->
-          <div class="wp-block-group sm-destination-card sm-destination-atlas sm-destination-parks">
+          <!-- wp:group {"className":"sm-destination-card sm-destination-atlas sm-destination-parks","layout":{"type":"constrained"},"anchor":"destination-atlas"} -->
+          <div id="destination-atlas" class="wp-block-group sm-destination-card sm-destination-atlas sm-destination-parks">
             <!-- wp:paragraph {"className":"sm-card-kicker"} -->
             <p class="sm-card-kicker">Mountain escapes</p>
             <!-- /wp:paragraph -->
@@ -262,48 +262,56 @@
         </div>
         <!-- /wp:group -->
         <!-- wp:paragraph -->
-        <p>Fresh ideas and useful details to help make your next trip your own.</p>
+        <p>Explore Morocco with practical guides to its cities, mountain trails, local transport, and stays.</p>
         <!-- /wp:paragraph -->
       </div>
       <!-- /wp:group -->
-      <!-- wp:query {"query":{"perPage":8,"postType":"post","order":"desc","orderBy":"date","inherit":false},"layout":{"type":"default"}} -->
-      <div class="wp-block-query">
-        <!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
-          <!-- wp:group {"className":"sm-guide-card","layout":{"type":"constrained"}} -->
-          <div class="wp-block-group sm-guide-card">
-            <!-- wp:group {"className":"sm-guide-card-header","layout":{"type":"flex","flexWrap":"nowrap"}} -->
-            <div class="wp-block-group sm-guide-card-header">
-              <!-- wp:html -->
+      <!-- wp:html -->
+      <div class="wp-block-columns sm-tip-grid sm-home-morocco-guide-grid">
+        <div class="wp-block-column">
+          <article class="sm-guide-card">
+            <div class="sm-guide-card-header">
               <span class="sm-guide-card-avatar" aria-hidden="true"></span>
-              <!-- /wp:html -->
-              <!-- wp:group {"className":"sm-guide-card-branding","layout":{"type":"flex","flexWrap":"wrap"}} -->
-              <div class="wp-block-group sm-guide-card-branding">
-                <!-- wp:paragraph {"className":"sm-guide-card-brand"} -->
+              <div class="sm-guide-card-branding">
                 <p class="sm-guide-card-brand">SaverTrail</p>
-                <!-- /wp:paragraph -->
-                <!-- wp:post-terms {"term":"category","className":"sm-guide-card-category"} /-->
+                <p class="sm-guide-card-category"><span>Morocco</span></p>
               </div>
-              <!-- /wp:group -->
             </div>
-            <!-- /wp:group -->
-            <!-- wp:post-title {"level":3,"isLink":true} /-->
-            <!-- wp:post-excerpt /-->
-            <!-- wp:group {"className":"sm-guide-card-footer","layout":{"type":"flex","flexWrap":"wrap"}} -->
-            <div class="wp-block-group sm-guide-card-footer">
-              <!-- wp:post-date {"format":"M j, Y","className":"sm-card-date"} /-->
-              <!-- wp:read-more {"content":"Read More"} /-->
+            <h3 class="wp-block-post-title">A Budget-Friendly Guide to Marrakech</h3>
+            <div class="wp-block-post-excerpt"><p class="wp-block-post-excerpt__excerpt">Plan time in the medina, souks, and gardens, and compare local transport, meals, and stays to shape a realistic daily budget.</p></div>
+            <div class="sm-guide-card-footer"><a class="wp-block-read-more" href="/#destination-marrakech">Explore Marrakech</a></div>
+          </article>
+        </div>
+        <div class="wp-block-column">
+          <article class="sm-guide-card">
+            <div class="sm-guide-card-header">
+              <span class="sm-guide-card-avatar" aria-hidden="true"></span>
+              <div class="sm-guide-card-branding">
+                <p class="sm-guide-card-brand">SaverTrail</p>
+                <p class="sm-guide-card-category"><span>Morocco</span></p>
+              </div>
             </div>
-            <!-- /wp:group -->
-          </div>
-          <!-- /wp:group -->
-        <!-- /wp:post-template -->
-        <!-- wp:query-no-results -->
-          <!-- wp:paragraph -->
-          <p>New guides are on the way. Check back soon for fresh travel inspiration.</p>
-          <!-- /wp:paragraph -->
-        <!-- /wp:query-no-results -->
+            <h3 class="wp-block-post-title">A Slow Travel Guide to Chefchaouen</h3>
+            <div class="wp-block-post-excerpt"><p class="wp-block-post-excerpt__excerpt">Explore the blue lanes at an unhurried pace, plan the journey into the Rif Mountains, and leave room for local cafés and viewpoints.</p></div>
+            <div class="sm-guide-card-footer"><a class="wp-block-read-more" href="/#destination-chefchaouen">Explore Chefchaouen</a></div>
+          </article>
+        </div>
+        <div class="wp-block-column">
+          <article class="sm-guide-card">
+            <div class="sm-guide-card-header">
+              <span class="sm-guide-card-avatar" aria-hidden="true"></span>
+              <div class="sm-guide-card-branding">
+                <p class="sm-guide-card-brand">SaverTrail</p>
+                <p class="sm-guide-card-category"><span>Morocco</span></p>
+              </div>
+            </div>
+            <h3 class="wp-block-post-title">Planning an Atlas Mountains Day Trip</h3>
+            <div class="wp-block-post-excerpt"><p class="wp-block-post-excerpt__excerpt">Compare routes and guided options, check mountain weather before setting out, and plan for transport, suitable footwear, and time on the trail.</p></div>
+            <div class="sm-guide-card-footer"><a class="wp-block-read-more" href="/#destination-atlas">Explore the Atlas</a></div>
+          </article>
+        </div>
       </div>
-      <!-- /wp:query -->
+      <!-- /wp:html -->
     </div>
     <!-- /wp:group -->
   </section>
